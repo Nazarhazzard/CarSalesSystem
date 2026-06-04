@@ -1,0 +1,44 @@
+﻿<Window x:Class="CarSalesSystem.Views.CreateRentalWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource CreationOfTheAgreementTitle}"
+        Height="350"
+        Width="450"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20">
+
+        <StackPanel>
+
+            <TextBlock Text="{DynamicResource Customer}"/>
+
+            <TextBox x:Name="CustomerTextBox"
+                     IsReadOnly="True"
+                     Margin="0,5,0,10"/>
+
+            <TextBlock Text="{DynamicResource Cars}"/>
+
+            <TextBox x:Name="CarTextBox"
+                     IsReadOnly="True"
+                     Margin="0,5,0,10"/>
+
+            <TextBlock Text="{DynamicResource DealTypeLabel}"/>
+
+            <TextBox x:Name="TypeTextBox"
+                     IsReadOnly="True"
+                     Margin="0,5,0,10"/>
+
+            <TextBlock Text="{DynamicResource Amount}"/>
+
+            <TextBox x:Name="PriceTextBox"
+                     Margin="0,5,0,20"/>
+
+            <Button Content="{DynamicResource CreateDeal}"
+                    Height="35"
+                    Click="CreateDealButton_Click"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</Window>

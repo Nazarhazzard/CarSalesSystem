@@ -1,0 +1,330 @@
+﻿<Page x:Class="CarSalesSystem.Views.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+        <Grid Background="{DynamicResource BackgroundBrush}">
+
+            <StackPanel Margin="30">
+
+                <TextBlock Text="{DynamicResource Dashboard}"
+                           FontSize="32"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource TextBrush}"
+                           Margin="0,0,0,20"/>
+
+                <WrapPanel>
+
+                    <!-- Автомобілі -->
+                    <Border Width="220"
+                    Height="140"
+                    Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="15"
+                    Margin="10">
+
+                        <Border.Effect>
+                            <DropShadowEffect
+                        BlurRadius="10"
+                        ShadowDepth="2"
+                        Opacity="0.2"/>
+                        </Border.Effect>
+
+                        <StackPanel VerticalAlignment="Center">
+
+                            <Image Source="pack://application:,,,/Assets/Icons/car.png"
+                               Width="40"
+                               Height="40"
+                               Margin="0,10"/>
+
+                            <TextBlock Text="{DynamicResource Cars}"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                            <TextBlock x:Name="TotalCarsTextBlock"
+                       FontSize="34"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <!-- Доступні -->
+
+                    <Border Width="220"
+                    Height="140"
+                    Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="15"
+                    Margin="10">
+
+                        <Border.Effect>
+                            <DropShadowEffect
+                        BlurRadius="10"
+                        ShadowDepth="2"
+                        Opacity="0.2"/>
+                        </Border.Effect>
+
+                        <StackPanel VerticalAlignment="Center">
+
+                            <Image Source="/Assets/Icons/available.png"
+                                   Width="40"
+                                   Height="40"
+                                   Margin="0,10"/>
+
+                            <TextBlock Text="{DynamicResource AvaibleLabel}"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                            <TextBlock x:Name="AvailableCarsTextBlock"
+                       FontSize="34"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <!-- Продані -->
+
+                    <Border Width="220"
+                    Height="140"
+                    Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="15"
+                    Margin="10">
+
+                        <Border.Effect>
+                            <DropShadowEffect
+                        BlurRadius="10"
+                        ShadowDepth="2"
+                        Opacity="0.2"/>
+                        </Border.Effect>
+
+                        <StackPanel VerticalAlignment="Center">
+
+                            <Image Source="/Assets/Icons/sold.png"
+                   Width="40"
+                   Height="40"
+                   Margin="0,10"/>
+
+                            <TextBlock Text="{DynamicResource Sold}"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                            <TextBlock x:Name="SoldCarsTextBlock"
+                       FontSize="34"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <!-- Клієнти -->
+
+                    <Border Width="220"
+                    Height="140"
+                    Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="15"
+                    Margin="10">
+
+                        <Border.Effect>
+                            <DropShadowEffect
+                        BlurRadius="10"
+                        ShadowDepth="2"
+                        Opacity="0.2"/>
+                        </Border.Effect>
+
+                        <StackPanel VerticalAlignment="Center">
+
+                            <Image Source="/Assets/Icons/customer.png"
+                   Width="40"
+                   Height="40"
+                   Margin="0,10"/>
+
+                            <TextBlock Text="{DynamicResource Customers}"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                            <TextBlock x:Name="CustomersTextBlock"
+                       FontSize="34"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <!-- Замовлення -->
+
+                    <Border Width="220"
+                    Height="140"
+                    Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="15"
+                    Margin="10">
+
+                        <Border.Effect>
+                            <DropShadowEffect
+                        BlurRadius="10"
+                        ShadowDepth="2"
+                        Opacity="0.2"/>
+                        </Border.Effect>
+
+                        <StackPanel VerticalAlignment="Center">
+
+                            <Image Source="/Assets/Icons/order.png"
+                   Width="40"
+                   Height="40"
+                   Margin="0,10"/>
+
+                            <TextBlock Text="{DynamicResource Orders}"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                            <TextBlock x:Name="OrdersTextBlock"
+                       FontSize="34"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <!-- Продажі -->
+
+                    <Border Width="220"
+                    Height="140"
+                    Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="15"
+                    Margin="10">
+
+                        <Border.Effect>
+                            <DropShadowEffect
+                        BlurRadius="10"
+                        ShadowDepth="2"
+                        Opacity="0.2"/>
+                        </Border.Effect>
+
+                        <StackPanel VerticalAlignment="Center">
+
+                            <Image Source="/Assets/Icons/sales.png"
+                   Width="40"
+                   Height="40"
+                   Margin="0,10"/>
+
+                            <TextBlock Text="{DynamicResource Sales}"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                            <TextBlock x:Name="SalesTextBlock"
+                       FontSize="34"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <!-- Активні оренди -->
+
+                    <Border Width="220"
+                    Height="140"
+                    Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="15"
+                    Margin="10">
+
+                        <Border.Effect>
+                            <DropShadowEffect
+                        BlurRadius="10"
+                        ShadowDepth="2"
+                        Opacity="0.2"/>
+                        </Border.Effect>
+
+                        <StackPanel VerticalAlignment="Center">
+
+                            <Image Source="/Assets/Icons/rental.png"
+                   Width="40"
+                   Height="40"
+                   Margin="0,10"/>
+
+                            <TextBlock Text="{DynamicResource ActiveRentals}"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                            <TextBlock x:Name="RentalsTextBlock"
+                       FontSize="34"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <!-- Дохід -->
+
+                    <Border Width="220"
+                    Height="140"
+                    Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="15"
+                    Margin="10">
+
+                        <Border.Effect>
+                            <DropShadowEffect
+                        BlurRadius="10"
+                        ShadowDepth="2"
+                        Opacity="0.2"/>
+                        </Border.Effect>
+                        
+                        <StackPanel VerticalAlignment="Center">
+
+                            <Image Source="/Assets/Icons/money.png"
+                   Width="40"
+                   Height="40"
+                   Margin="0,10"/>
+
+                            <TextBlock Text="{DynamicResource Income}"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                            <TextBlock x:Name="RevenueTextBlock"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                </WrapPanel>
+
+            </StackPanel>
+
+        </Grid>
+
+    </ScrollViewer>
+
+</Page>

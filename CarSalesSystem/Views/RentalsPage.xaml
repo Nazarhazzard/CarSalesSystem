@@ -1,0 +1,119 @@
+﻿<Page x:Class="CarSalesSystem.Views.RentalsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Background="{DynamicResource BackgroundBrush}">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="20">
+
+            <TextBlock Text="{DynamicResource RentalsTitle}"
+                       FontSize="25"
+                       Margin="-2"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+            <TextBox x:Name="SearchRentalTextBox"
+                     Width="200"
+                     Margin="20, 3, 10, 5"
+                     TextChanged="SearchRentalTextBox_TextChanged"/>
+
+            <ComboBox x:Name="RentalSortComboBox"
+                      Width="100"
+                      Margin="10, 3, 10, 4"
+                      SelectionChanged="RentalSortComboBox_SelectionChanged">
+
+                <ComboBoxItem Content="{DynamicResource AmountAsc}"/>
+                <ComboBoxItem Content="{DynamicResource AmountDesc}"/>
+
+            </ComboBox>
+
+            <Button Content="{DynamicResource NewDeal}"
+            Width="150"
+            Height="30"
+            Style="{StaticResource PrimaryButtonStyle}"
+            Click="NewRentalButton_Click"/>
+
+        </DockPanel>
+
+        <DataGrid x:Name="RentalsDataGrid"
+          Grid.Row="1"
+          Margin="20"
+          AutoGenerateColumns="False"
+          Background="{DynamicResource CardBrush}"
+          Foreground="{DynamicResource TextBrush}"
+          RowBackground="{DynamicResource CardBrush}"
+          AlternatingRowBackground="{DynamicResource CardBrush}"
+          HeadersVisibility="Column">
+
+            <DataGrid.Resources>
+
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background"
+                    Value="{DynamicResource CardBrush}"/>
+                    <Setter Property="Foreground"
+                    Value="{DynamicResource TextBrush}"/>
+                    <Setter Property="FontWeight"
+                    Value="Bold"/>
+                </Style>
+
+                <Style TargetType="DataGridCell">
+                    <Setter Property="Background"
+                    Value="{DynamicResource CardBrush}"/>
+                    <Setter Property="Foreground"
+                    Value="{DynamicResource TextBrush}"/>
+                </Style>
+
+                <Style TargetType="DataGridRow">
+                    <Setter Property="Background"
+                    Value="{DynamicResource CardBrush}"/>
+                    <Setter Property="Foreground"
+                    Value="{DynamicResource TextBrush}"/>
+                </Style>
+
+            </DataGrid.Resources>
+
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="{DynamicResource CustomerColumn}"
+                    Binding="{Binding CustomerName}"/>
+
+                <DataGridTextColumn Header="{DynamicResource CarColumn}"
+                    Binding="{Binding CarName}"/>
+
+                <DataGridTextColumn Header="{DynamicResource TypeColumn}"
+                    Binding="{Binding Type}"/>
+
+                <DataGridTextColumn Header="{DynamicResource StatusColumn}"
+                    Binding="{Binding Status}"/>
+
+                <DataGridTextColumn Header="{DynamicResource AmountColumn}"
+                    Binding="{Binding TotalPrice}"/>
+
+                <DataGridTemplateColumn Header="{DynamicResource PdfColumn}">
+
+                    <DataGridTemplateColumn.CellTemplate>
+
+                        <DataTemplate>
+
+                            <Button Content="{DynamicResource GeneratePdf}"
+                            Tag="{Binding Id}"
+                            Click="GeneratePdfButton_Click"/>
+
+                        </DataTemplate>
+
+                    </DataGridTemplateColumn.CellTemplate>
+
+                </DataGridTemplateColumn>
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+    </Grid>
+
+</Page>

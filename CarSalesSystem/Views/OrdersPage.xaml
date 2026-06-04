@@ -1,0 +1,104 @@
+﻿<Page x:Class="CarSalesSystem.Views.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Background="{DynamicResource BackgroundBrush}">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="{DynamicResource OrdersTitle}"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Margin="20"/>
+
+        <ComboBox x:Name="StatusFilterComboBox"
+          Width="100"
+          Margin="210,30,20,15"
+          SelectionChanged="StatusFilterComboBox_SelectionChanged">
+
+            <ComboBoxItem Content="{DynamicResource All}"/>
+            <ComboBoxItem Content="{DynamicResource Pending}"/>
+            <ComboBoxItem Content="{DynamicResource Confirmed}"/>
+            <ComboBoxItem Content="{DynamicResource Rejected}"/>
+
+        </ComboBox>
+
+        <DataGrid x:Name="OrdersDataGrid"
+          Grid.Row="1"
+          Margin="20"
+          AutoGenerateColumns="False"
+          Background="{DynamicResource CardBrush}"
+          Foreground="{DynamicResource TextBrush}"
+          RowBackground="{DynamicResource CardBrush}"
+          AlternatingRowBackground="{DynamicResource CardBrush}"
+          HeadersVisibility="Column">
+
+            <DataGrid.Resources>
+
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background"
+                    Value="{DynamicResource CardBrush}"/>
+                    <Setter Property="Foreground"
+                    Value="{DynamicResource TextBrush}"/>
+                </Style>
+
+                <Style TargetType="DataGridCell">
+                    <Setter Property="Background"
+                    Value="{DynamicResource CardBrush}"/>
+                    <Setter Property="Foreground"
+                    Value="{DynamicResource TextBrush}"/>
+                </Style>
+
+                <Style TargetType="DataGridRow">
+                    <Setter Property="Background"
+                    Value="{DynamicResource CardBrush}"/>
+                    <Setter Property="Foreground"
+                    Value="{DynamicResource TextBrush}"/>
+                </Style>
+
+            </DataGrid.Resources>
+
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="{DynamicResource CustomerColumn}"
+                    Binding="{Binding CustomerName}"/>
+
+                <DataGridTextColumn Header="{DynamicResource CarColumn}"
+                    Binding="{Binding CarName}"/>
+
+                <DataGridTextColumn Header="{DynamicResource TypeColumn}"
+                    Binding="{Binding Type}"/>
+
+                <DataGridTextColumn Header="{DynamicResource StatusColumn}"
+                    Binding="{Binding Status}"/>
+
+                <DataGridTextColumn Header="{DynamicResource DateColumn}"
+                    Binding="{Binding CreatedAt}"/>
+
+                <DataGridTemplateColumn Header="{DynamicResource ActionsColumn}">
+
+                    <DataGridTemplateColumn.CellTemplate>
+
+                        <DataTemplate>
+
+                            <Button Content="{DynamicResource CreateDeal}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Tag="{Binding}"
+                            Click="CreateDealButton_Click"/>
+
+                        </DataTemplate>
+
+                    </DataGridTemplateColumn.CellTemplate>
+
+                </DataGridTemplateColumn>
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+    </Grid>
+
+</Page>

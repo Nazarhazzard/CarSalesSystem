@@ -1,0 +1,65 @@
+﻿<Window x:Class="CarSalesSystem.Views.AddCarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource AdditionCar}"
+        Height="650"
+        Width="500"
+        WindowStartupLocation="CenterScreen">
+
+    <ScrollViewer>
+
+        <StackPanel Margin="20">
+
+            <TextBlock Text="{DynamicResource AdditionCar}"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Margin="0,0,0,20"/>
+
+            <TextBlock Text="{DynamicResource Brand}"/>
+            <TextBox x:Name="BrandTextBox"/>
+
+            <TextBlock Text="{DynamicResource Model}" Margin="0,10,0,0"/>
+            <TextBox x:Name="ModelTextBox"/>
+
+            <TextBlock Text="{DynamicResource Year}" Margin="0,10,0,0"/>
+            <TextBox x:Name="YearTextBox"/>
+
+            <TextBlock Text="{DynamicResource Price}" Margin="0,10,0,0"/>
+            <TextBox x:Name="PriceTextBox"/>
+
+            <TextBlock Text="{DynamicResource VinLabel}" Margin="0,10,0,0"/>
+            <TextBox x:Name="VinTextBox"/>
+
+            <TextBlock Text="{DynamicResource Color}" Margin="0,10,0,0"/>
+            <TextBox x:Name="ColorTextBox"/>
+
+            <TextBlock Text="{DynamicResource Fuel}" Margin="0,10,0,0"/>
+            <TextBox x:Name="FuelTextBox"/>
+
+            <TextBlock Text="{DynamicResource Transmission}" Margin="0,10,0,0"/>
+            <TextBox x:Name="TransmissionTextBox"/>
+
+            <TextBlock Text="{DynamicResource Mileage}" Margin="0,10,0,0"/>
+            <TextBox x:Name="MileageTextBox"/>
+
+            <TextBlock Text="{DynamicResource PhotoCar}"
+                       Margin="0,10,0,0"/>
+
+            <TextBox x:Name="ImagePathTextBox"
+                     IsReadOnly="True"/>
+
+            <Button Content="{DynamicResource ChangePhotoButton}"
+                    Height="35"
+                    Margin="0,5,0,0"
+                    Click="ChooseImageButton_Click"/>
+
+            <Button Content="{DynamicResource SaveButton}"
+                    Height="40"
+                    Margin="0,20,0,0"
+                    Click="SaveButton_Click"/>
+
+        </StackPanel>
+
+    </ScrollViewer>
+
+</Window>
